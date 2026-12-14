@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Showcase - Rayan</title>
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <style>
+    body { padding: 30px; background: #121212; color: #fafafa; font-family: sans-serif; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 16px; flex-wrap: wrap; }
+    .back-link { color: #ffdb70; text-decoration: none; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card { background: #1e1e1f; border: 1px solid #383838; border-radius: 14px; overflow: hidden; padding: 16px; }
+    .card img { width: 100%; height: 170px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; }
+    .card h3 { margin: 0 0 6px; font-size: 18px; color: #fff; }
+    .card p { margin: 0; color: #b5b5b5; font-size: 14px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <h1 id="page-title">Designs</h1>
+    <a class="back-link" href="./index.html">← Back to Portfolio</a>
+  </div>
+
+  <div id="design-grid" class="grid"></div>
+
+  <script>
+    const data = {
+      "web-design": {
+        title: "Web Design — Multiple Concepts",
+        items: [
+          { title: "Modern Agency Landing Page", desc: "Clean dark UI layout with hero section and pricing grid.", img: "./assets/images/project-1.jpg" },
+          { title: "Brand Identity & Web Concept", desc: "Bold typography and responsive card system.", img: "./assets/images/project-2.png" },
+          { title: "SaaS Product Showcase", desc: "Minimalist dashboard and feature sections.", img: "./assets/images/project-3.jpg" }
+        ]
+      },
+      "web-development": {
+        title: "Web Development — Builds",
+        items: [
+          { title: "Dockerized Portfolio App", desc: "Nginx container deployment on AWS EC2.", img: "./assets/images/project-4.png" },
+          { title: "Interactive Web Interface", desc: "Responsive layout with smooth state switching.", img: "./assets/images/project-5.png" },
+          { title: "Static Site Architecture", desc: "Fast front-end bundle optimized for web.", img: "./assets/images/project-6.png" }
+        ]
+      },
+      "mobile-apps": {
+        title: "Mobile Apps — UI & Concepts",
+        items: [
+          { title: "Fitness & Habit Tracker App", desc: "Daily streak cards and progress screens.", img: "./assets/images/project-7.png" },
+          { title: "Smart Commerce Mobile UI", desc: "Product catalog, cart, and checkout flow.", img: "./assets/images/project-8.jpg" }
+        ]
+      },
+      "photography": {
+        title: "Photography — Collections",
+        items: [
+          { title: "Studio & Product Shots", desc: "Controlled lighting and clean framing.", img: "./assets/images/project-9.png" },
+          { title: "Street & Lifestyle Frames", desc: "Natural light compositions and color grading.", img: "./assets/images/project-1.jpg" }
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get("type") || "web-design";
+    const selected = data[type] || data["web-design"];
+
+    document.getElementById("page-title").textContent = selected.title;
+    const grid = document.getElementById("design-grid");
+
+    selected.items.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <img src="${item.img}" alt="${item.title}" />
+        <h3>${item.title}</h3>
+        <p>${item.desc}</p>
+      `;
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
